@@ -1,0 +1,31 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('modifiers', function (Blueprint $table) {
+            $table->id();
+
+            $table->foreignId('modifier_group_id')
+                ->constrained()
+                ->cascadeOnDelete();
+
+            $table->string('name');     // Ej: "Salsa verde", "Extra queso"
+            $table->integer('price')->default(0); // cuánto suma
+
+            $table->boolean('is_active')->default(true);
+
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('modifiers');
+    }
+};
