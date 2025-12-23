@@ -17,6 +17,13 @@ class Tenant extends Model
         'is_active',
     ];
 
+
+    protected $casts = [
+        'trial_ends_at' => 'datetime',
+        'subscription_ends_at' => 'datetime',
+        'is_active' => 'boolean',
+    ];
+
     // Un tenant tiene muchos usuarios
     public function users(): HasMany
     {

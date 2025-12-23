@@ -4,23 +4,27 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
 
 class SetTenant
 {
-    public function handle(Request $request, Closure $next): Response
+    public function handle(Request $request, Closure $next)
     {
-        if (auth()->check()) {
-            $tenant = auth()->user()->tenant;
+        $user = auth()->user();
 
-            if (! $tenant) {
-                abort(403, 'Este usuario no tiene un tenant asignado.');
-            }
-
-            // Compartimos el tenant actual en la app y en las vistas
-            app()->instance('currentTenant', $tenant);
-            view()->share('currentTenant', $tenant);
+        if (!$user || !$user->tenant_id) {
+            abort(403, 'No tienes un negocio asociado.');
         }
+
+        $tenant = \App\Models\Tenant::where('id', $user->tenant_id)
+            ->where('is_active', true)
+            ->first();
+
+        if (!$tenant) {
+            abort(403, 'Negocio inactivo o no válido.');
+        }
+
+        // 👉 Compartimos el tenant globalmente
+        app()->instance('tenant', $tenant);
 
         return $next($request);
     }
