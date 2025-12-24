@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Hash;
 
-class UserController extends Controller
+class DashboardController extends Controller
 {
     protected function tenantId(): int
     {

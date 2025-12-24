@@ -40,14 +40,14 @@
                                     <div class="mb-2">
                                         @foreach ($order->items as $item)
                                             <div>
-                                                {{ $item->quantity }} x {{ $item->product->name ?? 'Producto' }}
+                                                {{ $item->quantity }} x {{ $item->product_name }}
                                             </div>
                                         @endforeach
                                     </div>
 
-                                    @if ($order->items->first()?->notes)
+                                    @if ($order->notes)
                                         <div class="mb-2 text-xs text-gray-700">
-                                            <strong>Notas:</strong> {{ $order->items->first()->notes }}
+                                            <strong>Notas:</strong> {{ $order->notes }}
                                         </div>
                                     @endif
 
@@ -56,19 +56,18 @@
                                             Total: ${{ number_format($order->total, 0, ',', '.') }}
                                         </div>
 
-                                        <form action="{{ route('orders.updateStatus', $order) }}" method="POST">
+                                        <form action="{{ route('orders.updateStatusFromKitchen', $order) }}" method="POST">
                                             @csrf
                                             @method('PATCH')
-                                            <input type="hidden" name="from" value="kitchen">
 
                                             @if ($order->status === 'pending')
-                                                <input type="hidden" name="status" value="in_kitchen">
+                                                <input type="hidden" name="status" value="preparing">
                                                 <button type="submit"
                                                         style="background:#ff9800;color:#000;padding:6px 10px;border:1px solid #000;
                                                                border-radius:4px;font-size:12px;cursor:pointer;">
                                                     Pasar a "En cocina"
                                                 </button>
-                                            @elseif ($order->status === 'in_kitchen')
+                                            @elseif ($order->status === 'preparing')
                                                 <input type="hidden" name="status" value="ready">
                                                 <button type="submit"
                                                         style="background:#4caf50;color:#000;padding:6px 10px;border:1px solid #000;

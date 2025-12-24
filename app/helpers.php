@@ -1,9 +1,9 @@
 <?php
 
-use App/Models/Tenant;
+use App\Models\Tenant;
 
 if (! function_exists('tenant')) {
-    function tenant(): tenant
+    function tenant(): Tenant
     {
         return app('tenant');
     }
